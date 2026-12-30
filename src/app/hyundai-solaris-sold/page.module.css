@@ -1,0 +1,123 @@
+.page {
+  width: min(100% - 2rem, 48rem);
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+  color: #172033;
+  line-height: 1.65;
+}
+
+.header,
+.section {
+  margin-bottom: 1.5rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid #e1e6ef;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(23 32 51 / 5%);
+}
+
+.homeLink {
+  color: #45536b;
+  font-size: 0.9rem;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 1.75rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: #e8f7ed;
+  color: #176b36;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.page h1 {
+  margin: 0.75rem 0;
+  font-size: clamp(1.8rem, 6vw, 2.5rem);
+  line-height: 1.15;
+}
+
+.lead {
+  max-width: 42rem;
+  color: #45536b;
+}
+
+.listingLink {
+  display: inline-block;
+  margin-top: 1.25rem;
+  padding: 0.7rem 1rem;
+  border-radius: 0.6rem;
+  background: #174ea6;
+  color: #fff;
+  font-weight: 700;
+}
+
+.listingLink:hover {
+  background: #123d83;
+}
+
+.section h2 {
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.section p + p {
+  margin-top: 0.85rem;
+}
+
+.section a {
+  color: #174ea6;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.identifiers {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.identifiers div {
+  padding: 0.9rem 1rem;
+  border-radius: 0.6rem;
+  background: #f3f6fa;
+}
+
+.identifiers dt {
+  color: #45536b;
+  font-size: 0.85rem;
+}
+
+.identifiers dd {
+  overflow-wrap: anywhere;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+}
+
+.emailButton {
+  padding: 0.65rem 0.9rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #174ea6;
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.emailButton:hover {
+  background: #123d83;
+}
+
+.emailAddress {
+  margin-top: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .listingLink,
+  .emailButton {
+    transition: background-color 150ms ease;
+  }
+}
