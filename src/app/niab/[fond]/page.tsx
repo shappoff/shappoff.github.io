@@ -13,15 +13,13 @@ import AccordionDetails from '@mui/material/AccordionDetails';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import React from "react";
 import Tooltip from '@mui/material/Tooltip';
-import {Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow} from "@mui/material";
 import LaunchIcon from '@mui/icons-material/Launch';
 
 import {
     digitedFormattedDataPath,
     indexedNIABDataPath,
     mainFODDataPath,
-    rejectedFormattedPath,
-    statistics333projectPath
+    rejectedFormattedPath
 } from "@/components/paths";
 import GAnalitycs from "@/components/featured/niab/GAnalitycs";
 import fifthStorageSet from "@/components/featured/niab/fifthStorage";
@@ -68,7 +66,6 @@ const FondPage = async ({params}: any) => {
     const rejectedPosts = JSON.parse(fs.readFileSync(rejectedFormattedPath, 'utf8'));
     const digitedFormattedData = JSON.parse(fs.readFileSync(digitedFormattedDataPath, 'utf8'));
     const indexedNIABData = JSON.parse(fs.readFileSync(indexedNIABDataPath, 'utf8'));
-    const d333Posts = JSON.parse(fs.readFileSync(statistics333projectPath, 'utf8'));
     const currentItem = allPosts.find((item: any) => +item.fod === +fond || item.fod === fond) || {};
     const opNmbPool: any = {};
     currentItem.opisi.forEach(({opNmb}: any) => {
@@ -157,57 +154,6 @@ const FondPage = async ({params}: any) => {
                     </Grid>
                 </AccordionDetails>
             </Accordion>
-            {
-                +fond === 333 ? <>
-                    <Accordion>
-                        <AccordionSummary
-                            expandIcon={<ExpandMoreIcon/>}
-                            aria-controls="panel3-content"
-                            id="panel3-header"
-                        >
-                            <h3>Проект создания описи по 333</h3>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                            <u><Link href="https://forum.vgd.ru/post/45/93243/p2043735.htm#pp2043735" target="_blank">Описание проекта</Link></u>
-                            <Paper sx={{width: '100%', overflow: 'auto'}}>
-                                <TableContainer sx={{ maxHeight: 600 }}>
-                                    <Table stickyHeader sx={{ minWidth: 650 }} size="small" aria-label="sticky table">
-                                        <TableHead>
-                                            <TableRow>
-                                                {
-                                                    d333Posts[0].map((h: any, index: number) => {
-                                                        return <TableCell key={index} align="center">{h}</TableCell>
-                                                    })
-                                                }
-                                            </TableRow>
-                                        </TableHead>
-                                        <TableBody>
-                                            {d333Posts?.map((row: any, index: number) => index ? (
-                                                <TableRow
-                                                    key={index}
-                                                    sx={{'&:last-child td, &:last-child th': {border: 0}}}
-                                                >
-                                                    <TableCell align="center">{row[0]}</TableCell>
-                                                    <TableCell align="center">{row[1]}</TableCell>
-                                                    <TableCell align="center">{row[2]}</TableCell>
-                                                    <TableCell align="center">{row[3]}</TableCell>
-                                                    <TableCell align="center">{row[4]}</TableCell>
-                                                    <TableCell align="center">{row[5]}</TableCell>
-                                                    <TableCell align="center">{row[6]}</TableCell>
-                                                    <TableCell align="center">{row[7]}</TableCell>
-                                                    <TableCell align="center">{row[8]}</TableCell>
-                                                    <TableCell align="center">{row[9]}</TableCell>
-                                                </TableRow>
-                                            ) : '')}
-                                        </TableBody>
-
-                                    </Table>
-                                </TableContainer>
-                            </Paper>
-                        </AccordionDetails>
-                    </Accordion>
-                </> : <></>
-            }
             <MainTabsOpisi
                 fond={fond}
                 rejected={rejectedPosts[fond] || {}}

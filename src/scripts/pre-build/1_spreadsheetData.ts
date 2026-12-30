@@ -3,7 +3,6 @@ const getDirName = require('path').dirname;
 import {getGoogleSheetsDataArr} from "@/components/gsheets";
 import {
     mainFODDataPath,
-    statistics333projectPath,
     cgia_19_127Path,
     digitedFormattedDataPath,
     rejectedFormattedPath,
@@ -3402,10 +3401,6 @@ const spreadsheetsConfig: SpreadsheetsArrayConfig = {
         spreadsheetId: process.env.TABLE_DIGITED as string,
         range: 'Лист1!A2:D'
     },
-    stat333: {
-        spreadsheetId: process.env.TABLE_STAT333 as string,
-        range: "'Опись 333-9'!A3:J"
-    },
     cgia_19_127: {
         spreadsheetId: process.env.TABLE_CGIA_19_127 as string,
         range: 'main!A1:H'
@@ -3429,15 +3424,12 @@ export default async function () {
         indexed,
         rejected,
         digited,
-        stat333,
         cgia_19_127,
         catholicName,
         orthodoxName
     } = await getGoogleSheetsDataArr(spreadsheetsConfig);
 
     writeFile(cgia_19_127Path, cgia_19_127);
-
-    writeFile(statistics333projectPath, stat333);
 
     const indexedFormattedData: any = indexed.reduce((pool: any, [fond, opis, value]: any, index: number, arr: Array<any>) => {
         if (!pool[fond]) {
