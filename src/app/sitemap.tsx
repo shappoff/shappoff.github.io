@@ -44,13 +44,13 @@ const sitemapPages: SitemapPage[] = [
         priority: 1,
     },
     {
-        path: '/hyundai-solaris-sold/',
+        path: '/hyundai-solaris-sold',
         sourcePaths: ['src/app/hyundai-solaris-sold/page.tsx'],
         changeFrequency: 'yearly',
         priority: 0.7,
     },
     {
-        path: '/zhigalo/',
+        path: '/zhigalo',
         sourcePaths: ['src/app/zhigalo/page.tsx'],
         changeFrequency: 'monthly',
         priority: 0.9,

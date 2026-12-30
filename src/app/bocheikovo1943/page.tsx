@@ -34,8 +34,8 @@ export const metadata: Metadata = {
 export default function Bocheikovo1943Page() {
   return (
       <>
-          <p hidden>
-              Связанный источник эпохи: <Link href="/zhigalo/">дневник Семена Жигало (1930-1943)</Link>.
+          <p>
+              Связанный источник эпохи: <Link href="/zhigalo">дневник Семена Жигало (1930-1943)</Link>.
           </p>
           <DynamicMapApp mapKey="bocheikovo1943" />
       </>

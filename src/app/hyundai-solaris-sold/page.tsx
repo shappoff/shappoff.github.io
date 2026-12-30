@@ -15,12 +15,12 @@ export const metadata: Metadata = {
         "VIN Hyundai Solaris",
         "Hyundai Solaris 2015",
     ],
-    alternates: { canonical: "/hyundai-solaris-sold/" },
+    alternates: { canonical: "/hyundai-solaris-sold" },
     openGraph: {
         title: "Hyundai Solaris 2015 продан",
         description:
             "Страница об автомобиле Hyundai Solaris 2015 года. VIN Z94CU41DAFR399870, регистрационный номер 1651PB-7.",
-        url: "/hyundai-solaris-sold/",
+        url: "/hyundai-solaris-sold",
     },
     robots: { index: true, follow: true },
 };

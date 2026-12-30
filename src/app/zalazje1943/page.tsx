@@ -32,12 +32,5 @@ export const metadata: Metadata = {
 };
 
 export default function Zalazje1943Page() {
-  return (
-      <>
-          <p hidden>
-              Связанный исторический текст: <Link href="/zhigalo/">дневник Семена Жигало (1930-1943)</Link>.
-          </p>
-          <DynamicMapApp mapKey="zalazje1943" />
-      </>
-  );
+  return <DynamicMapApp mapKey="zalazje1943" />;
 }
