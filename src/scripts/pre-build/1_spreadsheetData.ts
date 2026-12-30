@@ -3404,7 +3404,7 @@ const spreadsheetsConfig: SpreadsheetsArrayConfig = {
     },
     stat333: {
         spreadsheetId: process.env.TABLE_STAT333 as string,
-        range: 'Опись 333-9!A3:J'
+        range: "'Опись 333-9'!A3:J"
     },
     cgia_19_127: {
         spreadsheetId: process.env.TABLE_CGIA_19_127 as string,

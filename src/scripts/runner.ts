@@ -15,14 +15,11 @@ const runAsync = async () => {
             .filter(file => file.endsWith('.ts'))
             .sort()
         for (const file of files) {
-            const { default: defaultFunc }: { default: (params: IScriptParams) => void } = await import(`./pre-build/${file}`)
-            try {
-                console.log(`Running pre-build script '${file}'`)
-                await defaultFunc({ env: process.env })
-            } catch (e) {
-                console.error(`SCRIPT RUNNER: failed to execute pre-build script '${file}'`)
-                console.error(e)
-            }
+            const { default: defaultFunc }: {
+                default: (params: IScriptParams) => Promise<void> | void
+            } = await import(`./pre-build/${file}`)
+            console.log(`Running pre-build script '${file}'`)
+            await defaultFunc({ env: process.env })
         }
     }
 
@@ -30,6 +27,7 @@ const runAsync = async () => {
 ;(async () => {
     await runAsync()
 })().catch(err => {
+    console.error('SCRIPT RUNNER: pre-build failed')
     console.error(err)
-    throw err
+    process.exitCode = 1
 })
